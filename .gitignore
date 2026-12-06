@@ -6,6 +6,7 @@ data/raw/
 
 # Résultats produits par le pipeline (livrés hors dépôt)
 output/
+data/interim/
 
 # Caches Python
 __pycache__/
