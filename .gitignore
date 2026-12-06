@@ -1,0 +1,19 @@
+# Environnement virtuel Python
+.venv/
+
+# Données brutes téléchargées (re-téléchargeables par le script)
+data/raw/
+
+# Résultats produits par le pipeline (livrés hors dépôt)
+output/
+
+# Caches Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Fichiers d'éditeur et système
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
