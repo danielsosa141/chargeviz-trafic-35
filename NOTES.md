@@ -48,3 +48,31 @@ sans comptage, choix effectif des emplacements de bornes.
 - Les données brutes (`data/raw/`) et les sorties (`output/`) ne sont pas versionnées :
   le pipeline doit pouvoir les recréer.
 - Environnement : Windows, PowerShell, Python dans un environnement virtuel `.venv`.
+
+## 5. Sources évaluées
+
+| Source                 | Producteur                      | Géométrie              | Trafic ?                  | Décision    | Raison                                                                                                                                                          |
+| ---------------------- | ------------------------------- | ---------------------- | ------------------------- | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PGT réseau primaire 35 | DDTM / DIR Ouest                | lignes (110)           | non                       | écartée     | tronçons de gestion de crise, aucun volume de trafic                                                                                                            |
+| TMJA RRN 2024 (RRNc)   | Ministère Transition écologique | lignes (1 100, France) | TMJA + %PL                | écartée     | réseau concédé (péage) seul : 1 091 C / 9 N, 0 tronçon dans le 35                                                                                               |
+| TMJA RRN 2019          | Ministère Transition écologique | lignes                 | TMJA + %PL                | écartée     | 82 tronçons / 334 km dans le 35, mais N+A déjà couverts par le CD35 (308 km) avec des données plus récentes (2022 vs 2019) ; 20 tronçons sans TMJA ; CRS absent |
+| Trafic routier CD35    | Département d'Ille-et-Vilaine   | lignes (1 022)         | TMJA + PL + %PL + estival | **retenue** | 5 359 km, EPSG:4326, 0 TMJA manquant, mise à jour juin 2025                                                                                                     |
+
+### URLs
+
+- Trafic routier CD35 (GeoJSON) : COLLE_TON_URL
+- TMJA RRN 2019 : https://www.data.gouv.fr/api/1/datasets/r/bf95beb9-08e8-4bd1-a734-3d9a66b2caff
+- TMJA RRN 2024 : https://www.data.gouv.fr/api/1/datasets/r/f53265c1-d657-42a7-b88a-11d75c088755
+- PGT réseau primaire 35 : COLLE_L_URL_STABLE_DE_LA_FICHE
+
+### Constats qualité sur la source retenue (CD35)
+
+- km par type de route : D 5 029 / N 259 / A 49 / C 22.
+- `ANNEE_N` = 2022 pour tous les tronçons, mais seuls 290 / 1 022 ont été
+  réellement comptés en 2022 (`DERNANCPT`) ; les autres ont un TMJA 2022
+  estimé à partir d'un comptage plus ancien (2013 à 2021).
+- 1 021 tronçons en « 2 sens additionnés » (identifiant en .3), 1 en .5
+  (D137 Rennes – St Malo) : à surveiller.
+- Doublon interne possible : C584 « Rennes – St Malo » vs D137.
+- Les nationales du CD35 couvrent ~92 % des km du fichier national 2019.
+  Complément possible (~26 km) avec dédoublonnage géométrique → avec 4 h de plus.
