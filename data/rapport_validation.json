@@ -1,0 +1,30 @@
+{
+  "conforme": true,
+  "erreurs": [],
+  "avertissements": [],
+  "resume": {
+    "nb_troncons": 1022,
+    "longueur_totale_km": 5359.4,
+    "km_par_type_route": {
+      "A": 49.0,
+      "C": 21.9,
+      "D": 5029.4,
+      "N": 259.1
+    },
+    "tmja_median": 1601.5,
+    "tmja_max": 110435,
+    "pct_troncons_comptes_annee_reference": 28.4,
+    "annees_dernier_comptage": {
+      "2013": 2,
+      "2014": 7,
+      "2015": 5,
+      "2016": 88,
+      "2017": 156,
+      "2018": 157,
+      "2019": 170,
+      "2020": 35,
+      "2021": 112,
+      "2022": 290
+    }
+  }
+}
