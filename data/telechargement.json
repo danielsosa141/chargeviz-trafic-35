@@ -1,0 +1,7 @@
+{
+  "url": "https://data.ille-et-vilaine.fr/dataset/6105d2e7-84dd-495b-b5de-7d33a4d374eb/resource/5a1acddd-4a72-4caf-9dcc-e70a04dfba56/download/trafic_routier_35_01-06-2025.geojson",
+  "fichier": "data/raw/cd35_trafic/trafic_routier_35.geojson",
+  "telecharge_le": "2026-12-06T21:25:43.247038+00:00",
+  "sha256": "0d0c697d0345af1b36d607d443e141d660c890229b4b775bcac7e79474232735",
+  "taille_octets": 7131189
+}
