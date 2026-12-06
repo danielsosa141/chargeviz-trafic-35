@@ -76,3 +76,32 @@ sans comptage, choix effectif des emplacements de bornes.
 - Doublon interne possible : C584 « Rennes – St Malo » vs D137.
 - Les nationales du CD35 couvrent ~92 % des km du fichier national 2019.
   Complément possible (~26 km) avec dédoublonnage géométrique → avec 4 h de plus.
+
+## 6. Schéma du GeoJSON final
+
+Conventions : EPSG:4326 (obligatoire en GeoJSON), géométries LineString /
+MultiLineString, valeur inconnue = null (jamais 0), noms en snake_case.
+
+| Champ                  | Colonne source (CD35)             | Type    | Raison                                         |
+| ---------------------- | --------------------------------- | ------- | ---------------------------------------------- |
+| id                     | IDENTIFIAN                        | texte   | traçabilité vers la source                     |
+| route                  | AXE                               | texte   | D137, N12…                                     |
+| type_route             | 1re lettre de AXE                 | texte   | filtrer D / N / A / C                          |
+| libelle                | LIBELLE                           | texte   | lisible sur une carte                          |
+| commune                | NOM_COM                           | texte   | chercher par ville                             |
+| tmja                   | MJATVTCJN                         | entier  | trafic moyen journalier annuel, tous véhicules |
+| tmja_pl                | MJAPLTCJN                         | entier  | poids lourds → bornes haute puissance          |
+| pct_pl                 | MJAPPLTCJN                        | décimal | part des poids lourds                          |
+| tmja_ete               | MJETVTCJN                         | entier  | saisonnalité → yield management                |
+| evol_tmja              | EVOL_TMJA                         | décimal | tendance du trafic (emplacement d'avenir)      |
+| vitesse_moy            | VITMOYJN                          | décimal | axe rapide → recharge rapide                   |
+| annee_reference        | ANNEE_N                           | entier  | année du TMJA (2022)                           |
+| annee_dernier_comptage | DERNANCPT                         | entier  | fiabilité : TMJA mesuré ou estimé              |
+| type_comptage          | TYPE_CPT                          | texte   | permanent / temporaire                         |
+| longueur_km            | calculée (EPSG:2154)              | décimal | critère km couverts                            |
+| source                 | fixe « CD35 - trafic_routier_35 » | texte   | traçabilité                                    |
+| date_maj_source        | TRModificationDate                | date    | fraîcheur de la donnée                         |
+
+Colonnes écartées : repérage routier (PLO*, ABS*, CUMUL, X*/Y*) remplacé par
+la géométrie ; ROUTE (doublon de AXE) ; CODE_DEPT (toujours 35) ;
+TRCollNom/SIRET (remplacés par source) ; NB_VH01N\* (non documentés).
