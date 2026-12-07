@@ -11,6 +11,14 @@ Le trafic moyen journalier annuel médian est de 1601 véhicules par jour, et le
 
 J'ai décider de prendre le TMJA pour mesurer la fréquentation des tronçons du département 35. Il aide à repondre à la question à laquelle cette donnée est destiné, qui, dans le cas de chargeViz, serait : Où installer les prochines bornes de recharge?
 
+## Aperçu des données
+
+- 1 022 tronçons, 5 359 km (94 % de routes départementales).
+- Trafic médian : 1 600 véh/jour ; maximum : 110 000 sur la rocade de Rennes (N136).
+- Axes les plus chargés : N136 (9 des 10 premiers tronçons) et N12 vers Saint-Brieuc.
+- Poids lourds : 8 à 12 % sur ces grands axes.
+- Fiabilité : 43 % des tronçons comptés depuis 2020, 56 % entre 2016 et 2019.
+
 ## Installation
 
 ```
